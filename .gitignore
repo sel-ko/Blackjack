@@ -1,0 +1,9 @@
+# Igonre python cached file
+__pycache__/
+
+# Ignore vs code setting
+.vscode/
+
+# Ignore virtual Environment
+.venv/
+venv
