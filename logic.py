@@ -74,9 +74,9 @@ class Compute:
     def is_blackjack(self, player: Player):
         return len(player.hand) == 2 and player.hand_value == 21
 
-    @property
     def player_turn(self):
         while self.player.hand_value < 21:
+            Display().table(self.player, self.dealer)
             choice = input('Hit or Stand? ').lower()
             if choice in ['hit', 'h']:
                 self.player.hit
@@ -86,7 +86,6 @@ class Compute:
             else:
                 print('Invalid input.')
 
-    @property
     def dealer_turn(self):
         while self.dealer.hand_value < 17:
             self.dealer.hit
@@ -98,7 +97,7 @@ class Display:
 
         def card_art(self, player: Player):
             art_list = [art.card_display(card, player.hidden) for card in player.hand]
-            output = ['  '.join(row) for row in zip(*art_list)]
+            output = [('  '.join(row)).center(cp.table_length, ' ') for row in zip(*art_list)]
             return '\n'.join(output)
 
         def table(self, player: Player, dealer: Player):
@@ -107,7 +106,7 @@ class Display:
                 f'+{"=" * cp.table_length}+',
                 self.card_art(dealer),
                 f'Dealer: {f'{cp.card_values[dealer.hand[1][0]]}+' if dealer.hidden else dealer.hand_value}',
-                f'Player: {player.hand_value}',
+                f'Player: {player.hand_value}'.center(cp.table_length, ' '),
                 self.card_art(player),
                 f'+{"=" * cp.table_length}+'
             ]
