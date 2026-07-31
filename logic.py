@@ -1,4 +1,4 @@
-import art, subprocess
+import art, os
 import random, component as cp
 
 class Deck:
@@ -100,7 +100,7 @@ class Compute:
 
 class Display:
         def clear_screen(self):
-            subprocess.run(['clear'])    
+            os.system('cls' if os.name == 'nt' else 'clear')
 
         def card_art(self, player: Player):
             art_list = [art.card_display(card, player.hidden and i == 0) for i, card in enumerate(player.hand)]
